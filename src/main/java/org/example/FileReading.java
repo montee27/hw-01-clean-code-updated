@@ -30,7 +30,7 @@ public class FileReading {
 
     public static void main(String[] args) {
 
-        CSVFileReader("src/main/resources/numbers.csv");
+        CSVFileReader("src/main/resources/beach_data.csv");
 
     }
 }
