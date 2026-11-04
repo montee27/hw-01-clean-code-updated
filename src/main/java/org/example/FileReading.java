@@ -29,7 +29,7 @@ public class FileReading {
                 String water_results = row[5];
 
                 System.out.print(beach_name + "\t" + water_results);
-                if (Integer.parseInt(water_results) < 30000)
+                if (Integer.parseInt(water_results) < 1413)
                     System.out.print("\t" + "OPEN");
                 else
                     System.out.print("\t" + "CLOSED");
