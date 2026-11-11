@@ -1,50 +1,61 @@
 package org.example;
 
-import java.io.FileReader;
-import java.util.Arrays;
-
 import com.opencsv.CSVReader;
-
+import java.io.FileReader;
+import java.io.Reader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FileReading {
 
-    public static void CSVFileReader(String filePath) {
-
-        System.out.println("readByCSV\n");
-
-        try {
-            CSVReader csvr = new CSVReader(new FileReader(filePath));
-
-            String[] header_row = csvr.readNext(); // skip the header
-            String beach_name_header = header_row[10];
-            String result_amount_header = header_row[5];
-            String open_status_header = "Open_Status";
-
-            String[] row;
+    public static List<String> parseAndFormatCSV(Reader reader) {
+        List<String> o = new ArrayList<>();
+        try (CSVReader r = new CSVReader(reader)) {
+            int count = 0;
 
 
-            System.out.println(beach_name_header + "\t" + result_amount_header + "\t" + open_status_header);
-            while ((row = csvr.readNext()) != null) {
-                String beach_name = row[10];
-                String water_results = row[5];
 
-                System.out.print(beach_name + "\t" + water_results);
-                if (Integer.parseInt(water_results) < 1413)
-                    System.out.print("\t" + "OPEN");
+            String[] h = r.readNext();
+            if (h == null) return o;
+
+
+            String rowForm = "%-42s %-20s %-10s\n";
+            o.add(String.format(rowForm, h[10], h[5], "Open_Status").trim());
+
+            String[] r2;
+            while ((r2 = r.readNext()) != null) {
+
+                String y;
+                if (Integer.parseInt(r2[5]) <= 1413)
+                    y = "OPEN";
                 else
-                    System.out.print("\t" + "CLOSED");
-                System.out.println();
+                    y = "CLOSED";
+
+                o.add(String.format(rowForm, r2[10], r2[5], y).trim());
             }
-            csvr.close();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
+        return o;
+    }
+
+    public static void CSVFileReader(String f) {
+        System.out.println("readByCSV\n");
+        try (FileReader fr = new FileReader(f)) 
+        
+        {
+            List<String> l = parseAndFormatCSV(fr);
+
+
+
+            for (String l2 : l) {
+                System.out.println(l2);            }
+        } catch (Exception e) {
+            e.printStackTrace();        }
     }
 
     public static void main(String[] args) {
-
+        String p;
         CSVFileReader("src/main/resources/beach_data.csv");
-
     }
 }
