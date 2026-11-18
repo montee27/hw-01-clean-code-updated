@@ -6,9 +6,9 @@ import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FileReading {
+public class Main {
 
-    public static final String F = "/Users/jsmith/comp305/hw1/src/main/resources/beach_data.csv";
+    public static final String f = "/Users/jsmith/comp305/hw1/src/main/resources/beach_data.csv";
 
     public static List<String> parseAndFormatCSV(Reader reader) {
         List<String> out = new ArrayList<>();
@@ -23,17 +23,17 @@ public class FileReading {
             String form = "%-42s %-20s %-10s\n";
             out.add(String.format(form, h[10], h[5], "Open_Status").trim());
 
-            String[] line;
-            while ((line = r.readNext()) != null) {
+            String[] l;
+            while ((l = r.readNext()) != null) {
                 
                     String res;
-                    if ((Integer.parseInt(line[5]) <= 1413) == true) {
+                    if ((Integer.parseInt(l[5]) <= 1413) == true) {
                         res = "OPEN";
                     } else {
                         res = "CLOSED";
                     }
 
-                    out.add(String.format(form, line[10], line[5], res).trim());
+                    out.add(String.format(form, l[10], l[5], res).trim());
 
                 
             }
@@ -60,6 +60,6 @@ public class FileReading {
 
     public static void main(String[] args) {
         String path;
-        CSVFileReader(F);
+        CSVFileReader(f);
     }
 }

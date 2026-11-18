@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class task_1_tests {
 
-    private static final String CSV_PATH = FileReading.F;
+    private static final String CSV_PATH = Main.f;
 
     @Test
     void lowResultIsOpen() throws IOException {
@@ -59,7 +59,7 @@ class task_1_tests {
     // Helper to read the file
     private List<String> getParsedLines() throws IOException {
         try (FileReader reader = new FileReader(CSV_PATH)) {
-            return FileReading.parseAndFormatCSV(reader);
+            return Main.parseAndFormatCSV(reader);
         }
     }
 

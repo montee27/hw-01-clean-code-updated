@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class task_2_tests {
 
-    private static final String CSV_PATH = FileReading.F;
+    private static final String CSV_PATH = Main.f;
 
     @Test
     void beachLongerThanAMileIsIncluded() throws IOException {
@@ -65,7 +65,7 @@ class task_2_tests {
 
     private List<String> getParsedLines() throws IOException {
         try (FileReader reader = new FileReader(CSV_PATH)) {
-            return FileReading.parseAndFormatCSV(reader);
+            return Main.parseAndFormatCSV(reader);
         }
     }
 
