@@ -17,7 +17,7 @@ public class Main {
 
 
             String[] h = r.readNext();
-            if (h == null || h.length < 0) return out;
+            if (h == null || h.length < 0 || h.length <= 10) return out;
 
 
             String form = "%-42s %-20s %-10s\n";
@@ -38,7 +38,7 @@ public class Main {
                 
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("Error reading CSV file: " + e.getMessage());
         }
         return out;
     }
