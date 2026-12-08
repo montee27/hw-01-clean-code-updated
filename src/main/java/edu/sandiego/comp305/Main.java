@@ -62,4 +62,9 @@ public class Main {
         String path;
         CSVFileReader(f);
     }
+
+    public static List<String> getOpen(Reader reader) {
+        List<String> out = new ArrayList<>(); 
+        return out;
+    }
 }
